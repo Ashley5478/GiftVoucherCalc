@@ -14,7 +14,10 @@ typedef struct VoucherType {
 };
 
 int main () {
-        printf("Initializing\n");
+    int Amount = 0, VoucherThreshold = 0;
+    /*    
+    printf("Initializing\n");
+        
         int Barcode[20];
         int BarcodeType = 0; // 0: EAN13, 1: ITF
 
@@ -24,10 +27,15 @@ int main () {
 
         printf("Enter the Barcode Number:\n");
         scanf("%d",&Barcode);
+        */
+    printf("Enter the purchase amount:\n");
+    scanf("%d",&Amount);    // Purchase amount due
+    
 
 
-    }
+}
 
+/*
 int BarcodeDecoder (int *Barcode) {
     int BarcodeType = -1;
     if(strlen(Barcode) == 13) BarcodeType = 0;
@@ -35,11 +43,35 @@ int BarcodeDecoder (int *Barcode) {
     else BarcodeType = -1;
     return BarcodeType;
 }
+    */
 
 int EAN13_Checksum () {    // For SSG and Lotte
-
+    
 }
 
 int ITF_Checksum () {   // For Hyundai
+    
+}
+
+int Threshold (int AmountFunc) {    // Key logic that determines the maximum voucher value you can spend in one transaction
+    int ThresholdFunc = 0;
+    float intermediate = 0;
+    if (AmountFunc < 0) return -1; // Invalid amount (Negative number)
+    else if (AmountFunc == 0) return 0; // Invalid amount (No purchase)
+    else if (AmountFunc <= 10000) {
+        intermediate = (float) AmountFunc / 0.8;
+        return (int) intermediate;  // Rounds down to nearest integer
+    }
+    else {
+        intermediate = (float) AmountFunc / 0.6;
+        return (int) intermediate;
+    }
+}
+
+void VoucherPicker_Free (int Amount) { // Unlimited amount of voucher available
+    
+}
+
+void VoucherPicker_Restrained () { // Limited voucher combinations available
 
 }
