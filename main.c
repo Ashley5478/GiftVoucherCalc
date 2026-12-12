@@ -9,74 +9,74 @@ depending on the type of vouchers you own and the price you will pay.
 
 /*
 typedef struct VoucherType {
-    int Brand;  // 0: Shinsegae, 1: Hyundai, 2: Lotte
-    int Value;  // Face value (1000, 2000, 5000, 10000, 30000, 50000, 100000, 300000, 500000)
-    int Type;   // 0: Regular, 1: Scratch, 2: Free gift (Not eligible for revenue tax benefit)
+    int brand;  // 0: Shinsegae, 1: Hyundai, 2: Lotte
+    int value;  // Face value (1000, 2000, 5000, 10000, 30000, 50000, 100000, 300000, 500000)
+    int type;   // 0: Regular, 1: Scratch, 2: Free gift (Not eligible for revenue tax benefit)
 };
 */
 
-int Threshold (int AmountFunc);
+int Threshold (int amount_func);
 
 int main () {
-    int Amount = 0, VoucherThreshold = 0;
+    int amount = 0, voucher_threshold = 0;
     /*    
     printf("Initializing\n");
         
-        int Barcode[20];
-        int BarcodeType = 0; // 0: EAN13, 1: ITF
+        int barcode[20];
+        int barcode_type = 0; // 0: EAN13, 1: ITF
 
-        int ShinsegaeEmart_IssueCode[3];
-        int ShinsegaeEmart_Value[3]; // Two digits, AB. int Value = A*10^B
-        int ShinsegaeEmart_Serial[9];
+        int shinsegae_emart_issue_code[3];
+        int shinsegae_emart_value[3]; // Two digits, AB. int Value = A*10^B
+        int shinsegae_emart_serial[9];
 
         printf("Enter the Barcode Number:\n");
-        scanf("%d",&Barcode);
+        scanf("%d",&barcode);
         */
     printf("Enter the purchase amount:\n");
-    scanf("%d",&Amount);    // Purchase amount due
+    scanf("%d",&amount);    // Purchase amount due
     
-    VoucherThreshold = Threshold(Amount);
+    voucher_threshold = Threshold(amount);
 
 
 }
 
 /*
 int BarcodeDecoder (int *Barcode) {
-    int BarcodeType = -1;
-    if(strlen(Barcode) == 13) BarcodeType = 0;
-    else if(strlen(Barcode) == 16) BarcodeType = 1;
-    else BarcodeType = -1;
-    return BarcodeType;
+    int barcode_type = -1;
+    if(strlen(barcode) == 13) BarcodeType = 0;
+    else if(strlen(barcode) == 16) BarcodeType = 1;
+    else barcode_type = -1;
+    return barcode_type;
 }
     */
 
-int EAN13_Checksum () {    // For SSG and Lotte
+int EAN13Checksum () {    // EAN13: For SSG and Lotte
     
 }
 
-int ITF_Checksum () {   // For Hyundai
+int ITFChecksum () {   // ITF: For Hyundai
     
 }
 
-int Threshold (int AmountFunc) {    // Key logic that determines the maximum voucher value you can spend in one transaction
-    int ThresholdFunc = 0;
+int Threshold (int amount_func) {    // Key logic that determines the maximum voucher value you can spend in one transaction
+    int threshold_func = 0;
     float intermediate = 0;
-    if (AmountFunc < 0) return -1; // Invalid amount (Negative number)
-    else if (AmountFunc == 0) return 0; // Invalid amount (No purchase)
-    else if (AmountFunc <= 10000) {
-        intermediate = (float) AmountFunc / 0.8;
+    if (amount_func < 0) return -1; // Invalid amount (Negative number)
+    else if (amount_func == 0) return 0; // Invalid amount (No purchase)
+    else if (amount_func <= 10000) {
+        intermediate = (float) amount_func / 0.8;
         return (int) intermediate;  // Rounds down to nearest integer
     }
     else {
-        intermediate = (float) AmountFunc / 0.6;
+        intermediate = (float) amount_func / 0.6;
         return (int) intermediate;
     }
 }
 
-void VoucherPicker_Free (int Amount) { // Unlimited amount of voucher available
+void VoucherPickerFree (int amount) { // Unlimited amount of voucher available
     
 }
 
-void VoucherPicker_Restrained () { // Limited voucher combinations available
+void VoucherPickerRestrained () { // Limited voucher combinations available
 
 }
