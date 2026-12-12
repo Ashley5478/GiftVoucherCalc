@@ -50,7 +50,7 @@ int main() {
     else {
         printf("The maximum amount you can pay using your voucher is KRW %d, rounded down to the nearest integer.", voucher_threshold);
     }
-    
+
 }
 
 /*
@@ -63,11 +63,16 @@ int BarcodeDecoder(int *Barcode) {
 }
     */
 
-int EAN13Checksum() {    // EAN13: For SSG and Lotte
+int EAN13Checksum(int barcode_func) {    // EAN13: For SSG and Lotte
+    // Use https://github.com/ryankurte/EAN13/blob/master/ean13.c
+    char barcode_func_string[15] = "";
+    sprintf(barcode_func_string, "%d", barcode_func); // Converts barcode number into string format
+
+    // Please add the string length checker so that it accepts 12 or 13 digit numbers
     
 }
 
-int ITFChecksum() {   // ITF: For Hyundai
+int ITFChecksum(int barcode_func) {   // ITF: For Hyundai
     
 }
 
