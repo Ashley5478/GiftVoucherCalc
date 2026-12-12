@@ -15,9 +15,9 @@ typedef struct VoucherType {
 };
 */
 
-int Threshold (int amount_func);
+int Threshold(int amount_func);
 
-int main () {
+int main() {
     int amount = 0, voucher_threshold = 0;
     /*    
     printf("Initializing\n");
@@ -32,16 +32,29 @@ int main () {
         printf("Enter the Barcode Number:\n");
         scanf("%d",&barcode);
         */
+    printf("The purchase amount in KRW will be rounded down to the nearest 10 Won.\n");
     printf("Enter the purchase amount:\n");
-    scanf("%d",&amount);    // Purchase amount due
+    //https://stackoverflow.com/questions/3893615/why-scanf-must-take-the-address-of-operator
+    //"Because C only has "pass-by-value" parameters, so to pass a 'variable' to put a value into, you have to pass its address (or a pointer to the variable)."
+    scanf("%d",&amount); // Purchase amount due and pass this input to the address of variable "amount"
     
     voucher_threshold = Threshold(amount);
-
-
+    if(voucher_threshold == -1) {
+        printf("The purchase value cannot be negative.");
+        return 1;
+    }
+    else if (voucher_threshold == 0) {
+        printf("Happy window shopping!");
+        return 1;
+    }
+    else {
+        printf("The maximum amount you can pay using your voucher is KRW %d, rounded down to the nearest integer.", voucher_threshold);
+    }
+    
 }
 
 /*
-int BarcodeDecoder (int *Barcode) {
+int BarcodeDecoder(int *Barcode) {
     int barcode_type = -1;
     if(strlen(barcode) == 13) BarcodeType = 0;
     else if(strlen(barcode) == 16) BarcodeType = 1;
@@ -50,20 +63,27 @@ int BarcodeDecoder (int *Barcode) {
 }
     */
 
-int EAN13Checksum () {    // EAN13: For SSG and Lotte
+int EAN13Checksum() {    // EAN13: For SSG and Lotte
     
 }
 
-int ITFChecksum () {   // ITF: For Hyundai
+int ITFChecksum() {   // ITF: For Hyundai
     
 }
 
-int Threshold (int amount_func) {    // Key logic that determines the maximum voucher value you can spend in one transaction
+int Threshold(int amount_func) {    // Key logic that determines the maximum voucher value you can spend in one transaction
     int threshold_func = 0;
     float intermediate = 0;
-    if (amount_func < 0) return -1; // Invalid amount (Negative number)
-    else if (amount_func == 0) return 0; // Invalid amount (No purchase)
-    else if (amount_func <= 10000) {
+
+    //Rounding down to nearest 10 Won
+    if(amount_func == 0) return 0; // Invalid amount (No purchase, div by zero filter)
+    int amount_func /= 10;
+    int amount_func *= 10;
+
+    //Percentage logic
+    if(amount_func < 0) return -1; // Invalid amount (Negative number)
+    else if(amount_func == 0) return 0; // Invalid amount (No purchase)
+    else if(amount_func <= 10000) {
         intermediate = (float) amount_func / 0.8;
         return (int) intermediate;  // Rounds down to nearest integer
     }
@@ -73,10 +93,10 @@ int Threshold (int amount_func) {    // Key logic that determines the maximum vo
     }
 }
 
-void VoucherPickerFree (int amount) { // Unlimited amount of voucher available
+void VoucherPickerFree(int amount) { // Unlimited amount of voucher available
     
 }
 
-void VoucherPickerRestrained () { // Limited voucher combinations available
+void VoucherPickerRestrained() { // Limited voucher combinations available
 
 }
